@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video</title>
+    <style>
+        body {
+        padding: 0;
+        margin: 0;
+        height: 100vh;
+        width: 100vw;
+        background-color: black;
+    }
+
+    .imag-wrapper {
+        height: 100%;
+        width: 100%;
+        position: fixed;
+    }
+    .image-container{
+        height: 100%;
+        width: 100%;
+    }
+    .image-container video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: fill;
+        }    
+    </style>
+</head>
+<body>
+    <div class="image-wrapper">
+        <div class="image-container">
+            <video id="adVideo" autoplay muted playsinline>
+  <source src="assets/1994 Parle - Melody Khao Khud Jaan Jao.mp4" type="video/mp4">
+</video>
+
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Info & Advertisement</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+        #imageContainer, #videoContainer {
+            display: none;
+        }
+        img, video {
+            max-width: 100%;
+            max-height: 100vh;
+        }
+        #startBtn {
+            margin-top: 40vh;
+            font-size: 24px;
+            padding: 20px 40px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Start button (for enabling audio) -->
+    <button id="startBtn">Start Display</button>
+
+    <div id="imageContainer">
+        <img src="/Users/apple/Documents/kkva/d4QATK0UJGXNinWjdmZoq0bIRgYxr3PlhGKph4j7.png" alt="Train Info">
+    </div>
+
+    <div id="videoContainer">
+        <video id="adVideo" src="ad.mp4"></video>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const imageContainer = document.getElementById("imageContainer");
+        const videoContainer = document.getElementById("videoContainer");
+        const video = document.getElementById("adVideo");
+
+        function showImage() {
+            video.pause();
+            video.currentTime = 0;
+            videoContainer.style.display = "none";
+            imageContainer.style.display = "block";
+            setTimeout(showVideo, 30000); // 10 seconds
+        }
+
+        function showVideo() {
+            imageContainer.style.display = "none";
+            videoContainer.style.display = "block";
+            video.play();
+            setTimeout(showImage, 30000); // 30 seconds
+        }
+
+        // Require user interaction to start playback with audio
+        startBtn.onclick = () => {
+            startBtn.style.display = "none";
+            video.volume = 1.0; // full volume
+            video.muted = false; // unmute
+            showImage();
+        };
+    </script>
+</body>
+</html>

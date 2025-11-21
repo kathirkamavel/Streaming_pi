@@ -1,0 +1,15 @@
+[Unit]
+Description=Start Chromium Kiosk for Railway Display
+After=graphical.target network-online.target
+Wants=network-online.target
+
+[Service]
+User=naveen
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/naveen/.Xauthority
+ExecStart=/usr/bin/chromium-browser --noerrdialogs --disable-infobars --kiosk http://192.168.0.186/egmore/rpi.html
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=graphical.target

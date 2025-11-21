@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Railway Display Loop</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: black;
+        }
+        iframe {
+            border: none;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="displayFrame" src="image.html"></iframe>
+
+    <script>
+        const frame = document.getElementById("displayFrame");
+        const IMAGE_DURATION = 10000; // 10 seconds
+
+        function showImage() {
+            frame.src = "image.html";
+            setTimeout(() => {
+                showVideo();
+            }, IMAGE_DURATION);
+        }
+
+        function showVideo() {
+            frame.src = "video.html";
+
+            // Wait for iframe to load and then access the video
+            frame.onload = () => {
+                const iframeDoc = frame.contentDocument || frame.contentWindow.document;
+                const video = iframeDoc.querySelector("video");
+
+                if (video) {
+                    // Play video
+                    video.play();
+
+                    // When video ends, show image again
+                    video.onended = () => {
+                        showImage();
+                    };
+                } else {
+                    // If video not found (fallback), try again in 1 second
+                    setTimeout(showImage, 30000); // fallback
+                }
+            };
+        }
+
+        // Start with image
+        showImage();
+    </script>
+</body>
+</html>
